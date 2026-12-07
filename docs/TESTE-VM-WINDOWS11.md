@@ -1,10 +1,10 @@
 # Teste do kit na VM Windows 11
 
-**Pré-validação do professor — 22/11/2026.** O kit foi preparado no WSL; execução de PowerShell/WinGet no Windows ainda precisa ser comprovada. [HOW-TO](HOW-TO.md) · [README](../README.md) · [Script](../scripts/setup-windows.ps1).
+**Roteiro atualizado — validação prática pendente.** O kit foi preparado no WSL; execução de PowerShell/WinGet no Windows ainda precisa ser comprovada. [HOW-TO](HOW-TO.md) · [README](../README.md) · [Script](../scripts/setup-windows.ps1).
 
 ## 1. Preparar e registrar o estado inicial
 
-Use uma VM própria, com snapshot de recuperação e sem trabalho estudantil. Não execute o script no notebook principal para fazer esse teste. Copie o kit mantendo `README.md`, `docs/` e `scripts/` em uma pasta separada da futura pasta do clone. **Não use o ZIP do repositório como clone Windows:** o histórico contém nomes `:Zone.Identifier`; o assistente tem um tratamento específico para eles.
+Use uma VM própria, com snapshot de recuperação e sem trabalho estudantil. Não execute o script no notebook principal para fazer esse teste. Copie o kit mantendo `README.md`, `docs/` e `scripts/` em uma pasta separada da futura pasta do clone. Use o clone Git convencional da árvore atual; preserve tentativas antigas.
 
 Abra PowerShell como usuário comum. Registre no formulário ao fim:
 
@@ -68,8 +68,6 @@ $RepoTesteArmoire = Join-Path $HOME 'Projetos\Armoire VM'
 git -C "$RepoTesteArmoire" remote -v
 git -C "$RepoTesteArmoire" status --short --branch
 git -C "$RepoTesteArmoire" branch -vv
-git -C "$RepoTesteArmoire" config --get core.sparseCheckout
-git -C "$RepoTesteArmoire" sparse-checkout list
 git -C "$RepoTesteArmoire" ls-files '*:Zone.Identifier'
 node --version
 npm.cmd --version
@@ -78,7 +76,7 @@ code --list-extensions --show-versions
 
 Esperado: remoto Armoire HTTPS, branch selecionada, estado limpo antes de instalar dependências, Node 26.13.1 em instalação nova e extensões escolhidas. Versões existentes compatíveis são preservadas, não substituídas.
 
-Os padrões sparse devem ser `/*` e `!*:Zone.Identifier`; `ls-files` ainda lista os 57 metadados no índice/histórico, mas eles não são materializados no disco. **Não deve ocorrer `invalid path` no clone Windows.** Não desative sparse-checkout. Confira as quatro imagens de categoria em `mobile/assets/images/armoire/`; o hash de `categoria-polo.png`, por exemplo, deve ser `9c68d77260bfa112d304212b45127da0604d4ccc19e223082b2a8e081e0b56f0` com `Get-FileHash`.
+O comando ls-files não deve listar metadados :Zone.Identifier na árvore atual. **Não deve ocorrer invalid path no clone Windows.** Não desative sparse-checkout. Confira as quatro imagens de categoria em `mobile/assets/images/armoire/`; o hash de `categoria-polo.png`, por exemplo, deve ser `9c68d77260bfa112d304212b45127da0604d4ccc19e223082b2a8e081e0b56f0` com `Get-FileHash`.
 
 O clone das aplicações vem da main publicada, que agora inclui README, HOW-TO, script e este roteiro. Mantenha uma cópia separada do kit para continuar a leitura ao trocar para as branches de desenvolvimento, que podem não conter a documentação nova. A publicação documental não comprova a validação prática na VM Windows 11.
 
@@ -117,7 +115,7 @@ Execução real: escolhas / código / erro exato:
 Reabertura do terminal necessária?:
 Versões DEPOIS / extensões:
 Clone: remoto / SHA / branch / git status:
-Sparse: padrões / metadados omitidos / invalid path?:
+Clone convencional: metadados ausentes / invalid path?:
 Quatro imagens e hash conferido:
 Segunda execução: preservou arquivos/identidade/extensões?:
 Pasta existente / árvore suja / outros cenários:

@@ -238,7 +238,7 @@ try {
     Write-Host 'Git.Git e Microsoft.VisualStudioCode estaveis, apenas se ausentes; Code por usuario.'
     if ($SetupProfile -eq 'Mobile') { Write-Host 'OpenJS.NodeJS.LTS 26.13.1, somente se Node ausente; versao existente nao sera substituida.' }
     if ($SetupProfile -eq 'Backend') { Write-Host 'Backend: somente ferramentas comuns. Banco, servidor e stack aguardam decisao com professor.' }
-    Write-Host 'Clone novo: HTTPS --no-checkout e sparse-checkout para omitir SOMENTE *:Zone.Identifier.'
+    Write-Host 'Clone novo: HTTPS convencional na branch main.'
     Write-Host 'Checkout existente: validar origin, mostrar estado, confirmar troca/atualizacao apenas se limpo.'
     Write-Host 'Extensoes opcionais: dbaeumer.vscode-eslint e esbenp.prettier-vscode.'
     if ($SetupProfile -eq 'Web') { Write-Host 'Web: tambem ritwickdey.LiveServer; branch sugerida in_dev_front-end.' }
@@ -301,27 +301,14 @@ try {
             Say 'Checkout Armoire ja existe; nao clonar por cima nem alterar sparse-checkout.'
             GitOutput @('-C', $InstallPath, 'status', '--short', '--branch') | Write-Host
             $repoReady = $true
-        } elseif (Ask ('6. Clonar ' + $script:RepoUrl + ' para pasta nova, com omissao local dos metadados Windows invalidos')) {
+        } elseif (Ask ('6. Clonar ' + $script:RepoUrl + ' para pasta nova')) {
             $parent = Split-Path -Parent $InstallPath
             [IO.Directory]::CreateDirectory($parent) | Out-Null
             if (Test-Path -LiteralPath $InstallPath) { throw 'Destino surgiu antes do clone. Pare; nao sobrescrever nem tentar novamente por cima.' }
-            GitOutput @('clone', '--no-checkout', '--branch', 'main', $script:RepoUrl, $InstallPath) | Write-Host
-            # Nomes contendo ':' nao podem ser materializados pelo Git for Windows.
-            # Os objetos continuam no historico; nada e apagado/versionado como exclusao.
-            $oldPreference = $ErrorActionPreference
-            try {
-                $ErrorActionPreference = 'Continue'
-                $sparseOutput = @(@('/*', '!*:Zone.Identifier') | & $script:GitExe -C $InstallPath sparse-checkout set --no-cone --stdin 2>&1)
-                $sparseResult = $LASTEXITCODE
-            } finally { $ErrorActionPreference = $oldPreference }
-            if ($sparseResult -ne 0) {
-                $sparseOutput | ForEach-Object { Write-Host $_ }
-                throw ('Falha no sparse-checkout, codigo ' + $sparseResult + '. Clone parcial preservado; pare e informe ao professor, sem apagar a pasta.')
-            }
-            GitOutput @('-C', $InstallPath, 'checkout', 'main') | Write-Host
+            GitOutput @('clone', '--branch', 'main', $script:RepoUrl, $InstallPath) | Write-Host
             RepoCheck $InstallPath
             if (-not (CleanRepo $InstallPath)) { throw 'Clone nao ficou limpo. Pare; nao limpar nem repetir por cima.' }
-            Say 'Clone concluido em main; metadados :Zone.Identifier omitidos apenas no disco.'
+            Say 'Clone concluido em main.'
             $repoReady = $true
         } else { Say 'Clone recusado; pasta de destino nao criada.' }
         if ($repoReady) { BranchStep $InstallPath }

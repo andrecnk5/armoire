@@ -6,3 +6,8 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+# Metadados de transferência do Windows
+*:Zone.Identifier
+Thumbs.db
+Desktop.ini

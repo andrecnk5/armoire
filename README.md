@@ -10,7 +10,7 @@
 
 <p align="center">Trabalho de conclusão de curso (TCC) de catálogo de moda para web e Android.</p>
 
-**[COMEÇAR — HOW-TO](docs/HOW-TO.md)** / **[VER APK](https://expo.dev/accounts/andrecnk5/projects/armoire_central/builds/7cb0545e-da65-4748-b6aa-0c4194e04297)** / **[INSTALAR WINDOWS — ASSISTENTE](scripts/setup-windows.ps1)**
+**[COMEÇAR — HOW-TO](docs/HOW-TO.md)** / **[VER APK](https://expo.dev/accounts/andrecnk5/projects/armoire_central/builds/7cb0545e-da65-4748-b6aa-0c4194e04297)** / **[INSTALAR WINDOWS — GUIA](docs/HOW-TO.md)**
 
 [Código web](front-end/) / [Código mobile](mobile/)
 
@@ -46,8 +46,8 @@ Não há um servidor de back-end próprio nem scripts de implantação de banco 
 
 Leia o **[HOW-TO: do primeiro terminal à execução e ao trabalho em equipe](docs/HOW-TO.md)** antes de instalar ferramentas. Ele explica o que digitar, em qual pasta e como conferir cada resultado.
 
-- **Web:** abra a raiz do clone no VS Code e `front-end/index.html` com **Open with Live Server**. [Passos do perfil web](docs/HOW-TO.md#7-perfil-web).
-- **Mobile em desenvolvimento:** confirme sua responsabilidade na branch `in_dev_mobile`; dentro de `mobile`, use `npm.cmd ci` e depois, se concluir sem erro, `npx.cmd expo start`. O guia explica branch, QR e compatibilidade do Expo Go. [Passos do perfil mobile](docs/HOW-TO.md#8-perfil-mobile).
+- **Web:** abra a raiz do clone no VS Code e `front-end/index.html` com **Open with Live Server**. [Passos do perfil web](docs/HOW-TO.md#6-se-você-vai-trabalhar-no-site).
+- **Mobile em desenvolvimento:** confirme sua responsabilidade na branch `in_dev_mobile`; dentro de `mobile`, use `npm.cmd ci` e depois, se concluir sem erro, `npx.cmd expo start`. O guia explica branch, QR e compatibilidade do Expo Go. [Passos do perfil mobile](docs/HOW-TO.md#7-se-você-vai-trabalhar-no-aplicativo).
 - **Demonstração no Android:** baixe e confira o APK aprovado; o catálogo local instalado dispensa Metro, Expo Go e túnel. [Conferência e instalação do APK](docs/HOW-TO.md#9-demonstrar-com-o-apk-aprovado).
 - **Preparação no Windows 11:** revise o assistente e simule primeiro. [Configuração e pendências](#configuração-do-windows-11).
 
@@ -77,42 +77,9 @@ A assinatura Android fica sob custódia Expo do orientador. Não compartilhe sen
 
 ## Configuração do Windows 11
 
-> **Script PowerShell ainda NÃO validado na prática na VM Windows 11.** A publicação documental deste kit não altera as aplicações nem comprova o funcionamento do assistente. O professor deve seguir o [roteiro de teste na VM](docs/TESTE-VM-WINDOWS11.md).
+Siga o **[HOW-TO dos estudantes](docs/HOW-TO.md)**: instale os programas, confira as versões, clone o repositório e escolha Web ou Mobile. Os metadados incompatíveis com Windows foram retirados da árvore atual; clones novos usam o comando Git convencional. Preserve tentativas antigas de clone e peça ajuda antes de alterá-las.
 
-Tenha internet, espaço livre e autorização para instalar programas. Use PowerShell do **Windows**, sem precisar abri-lo como administrador.
-
-1. Obtenha o kit na `main` deste repositório ou receba a cópia do professor, conservando `README.md`, `docs/` e `scripts/`. Guarde-o **fora da futura pasta do clone**, por exemplo em `Downloads\armoire-kit`.
-2. Revise o [script](scripts/setup-windows.ps1) e confirme sua origem com o professor. Na raiz do kit, simule primeiro com `-WhatIf`; ajuste o caminho se necessário:
-
-   ```powershell
-   Set-Location "$HOME\Downloads\armoire-kit"
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -WhatIf -Profile Mobile
-   ```
-
-3. Depois de revisar o plano, siga o [procedimento do assistente no HOW-TO](docs/HOW-TO.md#caminho-recomendado-assistente) para a execução real e confira `$LASTEXITCODE`. O guia concentra as perguntas de perfil, pasta, ferramentas, clone, branch, extensões e identidade Git.
-
-A simulação não instala, clona, grava log ou faz perguntas. `Bypass` vale apenas para esse processo; não muda a política permanente. Se políticas da escola bloquearem a execução, peça orientação, sem tentar contorná-las.
-
-O padrão do clone é `$HOME\Projetos\armoire`. Após instalar ferramentas, pode ser necessário fechar todo o VS Code/terminal e abrir novamente. O assistente **não instala dependências do aplicativo automaticamente**.
-
-**Atenção ao clone Windows:** existem **57 metadados históricos `:Zone.Identifier`**, inválidos para checkout no Windows. O assistente usa `--no-checkout` e sparse-checkout para omitir apenas esses metadados no disco; não os apaga do histórico nem altera o aplicativo. Use o [clone manual explicado](docs/HOW-TO.md#5-clonar-sem-sobrescrever-arquivos) em vez de um clone comum ou de extrair indiscriminadamente um ZIP do repositório.
-
-<details>
-<summary>Versões de referência e perfis do kit</summary>
-
-Consulta oficial registrada em **22/11/2026**; execução real no Windows ainda pendente de teste do professor.
-
-| Item | Referência do kit |
-| --- | --- |
-| Windows | Windows 11; PowerShell 5.1 incluído ou PowerShell 7 já instalado |
-| Git for Windows | Estável 2.56.1; ID WinGet `Git.Git`, sem atualizar instalação existente automaticamente |
-| VS Code | Stable 1.147.0; ID `Microsoft.VisualStudioCode`, instalação por usuário quando ausente |
-| Node.js | **26.13.1 LTS**; ID `OpenJS.NodeJS.LTS`, versão fixada para instalação nova no perfil mobile |
-| Dependências mobile | Lockfile: Expo 57.0.33, Expo Router 57.0.31, React Native 0.86.3, React 19.2.3 |
-
-O perfil web usa Git/VS Code e Live Server; Node é opcional para suas verificações. O perfil mobile acrescenta Node/npm. O perfil back-end instala somente ferramentas comuns e deixa a stack por decidir. Fontes e faixas de compatibilidade estão no [HOW-TO](docs/HOW-TO.md#3-versoes-e-instalacao-das-ferramentas).
-
-</details>
+O [assistente PowerShell](scripts/setup-windows.ps1) é opcional, ainda sem validação prática. Consulte o [roteiro de teste](docs/TESTE-VM-WINDOWS11.md) e a [referência técnica histórica](docs/HOW-TO-TECNICO.md) com o professor.
 
 ## Estrutura
 
@@ -145,7 +112,7 @@ armoire/
 - **`in_dev_front-end`:** trilha web.
 - **`in_dev_mobile`:** trilha mobile.
 
-Combine a branch e os arquivos sob sua responsabilidade antes de editar. O orientador deve conceder permissão no GitHub a quem for publicar alterações; poder ler o repositório não concede autorização de escrita. Leia [Git no dia a dia](docs/HOW-TO.md#6-git-no-dia-a-dia) para atualizar somente com árvore limpa, fazer commit seletivo e parar em conflitos. **Não use force push.**
+Combine a branch e os arquivos sob sua responsabilidade antes de editar. O orientador deve conceder permissão no GitHub a quem for publicar alterações; poder ler o repositório não concede autorização de escrita. Leia [Git no dia a dia](docs/GUIA-GIT.md) para atualizar somente com árvore limpa, fazer commit seletivo e parar em conflitos. **Não use force push.**
 
 A continuidade de backend e banco depende de definição com a equipe e o professor; não crie branch de back-end por conta própria. APKs, credenciais, caches, backups e dependências instaladas não entram no commit. O `.easignore` filtra o pacote EAS, mas **não substitui o `.gitignore`**.
 
